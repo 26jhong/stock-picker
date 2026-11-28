@@ -61,7 +61,7 @@ public class StockStats {
     }
     // Recent Return = calculates how much the price changed during the latest three months
     // utilized for the short term filter.
-    public static double recentReturn(ArrayList<StockPrice> stocks) {
+    public static double calculateRecentReturn(ArrayList<StockPrice> stocks) {
         if(stocks.size() < 2) {
             throw new IllegalArgumentException("At least two price records are required.");
         }

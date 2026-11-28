@@ -14,7 +14,7 @@ public class StockFilter {
             LocalDate firstDate = records.get(0).getDate();
             LocalDate lastDate = records.get(records.size() - 1).getDate();
             if(!firstDate.isAfter(lastDate.minusMonths(3))) {
-                if(StockStats.recentReturn(records) >= minimumRecentReturn) {
+                if(StockStats.calculateRecentReturn(records) >= minimumRecentReturn) {
                     matches.add(symbol);
                 }
             } else {

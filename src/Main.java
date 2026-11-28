@@ -47,8 +47,12 @@ public class Main {
             System.out.println("History: " + firstDate + " to " + lastDate);
             System.out.printf("Total return: %.2f%%%n", StockStats.calculateTotalReturn(records));
             System.out.printf("Monthly volatility: %.2f%%%n", StockStats.calculateVolatility(records));
-            System.out.printf("Recent return: %.2f%%%n", StockStats.recentReturn(records));
-
+            System.out.printf("Recent return: %.2f%%%n", StockStats.calculateRecentReturn(records));
         }
+
+        ArrayList<String> shortTermStock= StockFilter.filterShortTerm(priceRecords, 5);
+        StockComparison.displayComparison(priceRecords, shortTermStock);
+
+
     }
 }
