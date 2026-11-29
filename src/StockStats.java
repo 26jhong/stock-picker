@@ -73,14 +73,13 @@ public class StockStats {
         }
         
         LocalDate threeMonthsAgo = latestRecord.getDate().minusMonths(3);
-        long minDiff = Long.MAX_VALUE;
         StockPrice closest = null;
 
         for (StockPrice stock : stocks) {
-            long diff = Math.abs(ChronoUnit.DAYS.between(threeMonthsAgo, stock.getDate()));
-            if (diff < minDiff) {
-                minDiff = diff;
-                closest = stock;
+            if (!stock.getDate().isAfter(threeMonthsAgo)) {
+                if (closest == null || stock.getDate().isAfter(closest.getDate())) {
+                    closest = stock;
+                }
             }
         }
         if(closest == null) {

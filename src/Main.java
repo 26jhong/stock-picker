@@ -12,7 +12,9 @@ public class Main {
         String filePath = "data/real_stocks.csv";
 
         Map<String, ArrayList<StockPrice>> priceRecords = new HashMap<>();
-
+        
+        // Adding all the stocks from the csv file into hashmap by
+        // by turning each row into a StockPrice item.
         try (Scanner reader = new Scanner(new File(filePath))) {
             if (!reader.hasNextLine()) {
                 System.out.println("The CSV file is empty.");
@@ -38,12 +40,14 @@ public class Main {
             return;
         }
 
+        // Ordering the stockprice items into newest to oldest.
         for (ArrayList<StockPrice> records : priceRecords.values()) {
             records.sort(Comparator.comparing(StockPrice::getDate));
         }
 
         Scanner input = new Scanner(System.in);
 
+        // Interactive menu
         while(true) {
             ArrayList<String> eligibleSymbols;
             System.out.println("What is your goal:"); 
@@ -55,12 +59,14 @@ public class Main {
 
                 double minimumRecentReturn = readDouble(input, "Enter the minimum recent return");
 
-                eligibleSymbols = StockFilter.filterShortTerm(priceRecords, minimumRecentReturn);
+                double maximumVolatility = readRiskTolerance(input);
+
+                eligibleSymbols = StockFilter.filterShortTerm(priceRecords, minimumRecentReturn, maximumVolatility);
             } else if(goal.equals("2")) {
 
                 double minimumAnnualizedReturn = readDouble(input, "Enter minimum annualized return");
 
-                double maximumVolatility = readDouble(input, "Enter maximum volatility");
+                double maximumVolatility = readRiskTolerance(input);
 
                 int minimumYears = readPositiveInt(input, "Enter minimum year");
 
@@ -77,6 +83,8 @@ public class Main {
                 continue;
             }
             
+
+
             if (eligibleSymbols.size() < 2) {
                 System.out.println("At least two matching stocks are needed to compare.");
                 continue;
@@ -152,6 +160,24 @@ public class Main {
                 return value;
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number.");
+            }
+        }
+    }
+    public static double readRiskTolerance(Scanner input) {
+        while(true) {
+            System.out.println("Choose a volatility preference:");
+            System.out.println("1. Low — monthly volatility below 5%");
+            System.out.println("2. Medium — monthly volatility below 8%");
+            System.out.println("3. High — monthly volatility below 12%");
+            String riskToleranceChoice = input.nextLine().trim();
+            if(riskToleranceChoice.equals("1")) {
+                return 5.0;
+            } else if(riskToleranceChoice.equals("2")) {
+                return 8.0;
+            } else if(riskToleranceChoice.equals("3")) {
+                return 12.0;
+            } else {
+                System.out.println("Invalid Choice");
             }
         }
     }
