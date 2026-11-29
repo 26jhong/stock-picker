@@ -1,12 +1,12 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) {
@@ -39,20 +39,121 @@ public class Main {
             return;
         }
 
-        ArrayList<String> symbols = new ArrayList<>(priceRecords.keySet());
-        for (String symbol : symbols) {
-            ArrayList<StockPrice> records = priceRecords.get(symbol);
-            LocalDate firstDate = records.get(0).getDate();
-            LocalDate lastDate = records.get(records.size() - 1).getDate();
-            System.out.println("History: " + firstDate + " to " + lastDate);
-            System.out.printf("Total return: %.2f%%%n", StockStats.calculateTotalReturn(records));
-            System.out.printf("Monthly volatility: %.2f%%%n", StockStats.calculateVolatility(records));
-            System.out.printf("Recent return: %.2f%%%n", StockStats.calculateRecentReturn(records));
+        for (ArrayList<StockPrice> records : priceRecords.values()) {
+            records.sort(Comparator.comparing(StockPrice::getDate));
         }
 
-        ArrayList<String> shortTermStock= StockFilter.filterShortTerm(priceRecords, 5);
-        StockComparison.displayComparison(priceRecords, shortTermStock);
+        Scanner input = new Scanner(System.in);
 
+        while(true) {
+            ArrayList<String> eligibleSymbols;
+            System.out.println("What is your goal:"); 
+            System.out.println("1. Short Term");
+            System.out.println("2. Long Term");
+            System.out.println("0. Exit");
+            String goal = input.nextLine();
+            if(goal.equals("1")) {
 
+                double minimumRecentReturn = readDouble(input, "Enter the minimum recent return");
+
+                eligibleSymbols = StockFilter.filterShortTerm(priceRecords, minimumRecentReturn);
+            } else if(goal.equals("2")) {
+
+                double minimumAnnualizedReturn = readDouble(input, "Enter minimum annualized return");
+
+                double maximumVolatility = readDouble(input, "Enter maximum volatility");
+
+                int minimumYears = readPositiveInt(input, "Enter minimum year");
+
+                eligibleSymbols = StockFilter.filterLongTerm(
+                                            priceRecords, 
+                                            minimumAnnualizedReturn, 
+                                            maximumVolatility, 
+                                            minimumYears);
+
+            } else if(goal.equals("0")) {
+                break;
+            } else {
+                System.out.println("Invalid Input");
+                continue;
+            }
+            
+            if (eligibleSymbols.size() < 2) {
+                System.out.println("At least two matching stocks are needed to compare.");
+                continue;
+            }
+
+            System.out.println("Available stocks: " + eligibleSymbols);
+
+            ArrayList<String> selectedSymbols;
+
+            while (true) {
+                System.out.println("Choose at least two stocks, separated by commas:");
+                String comparedStocks = input.nextLine();
+                String[] enteredSymbols = comparedStocks.split(",", -1);
+                selectedSymbols = new ArrayList<>();
+                boolean validSelection = true;
+                for (String enteredSymbol : enteredSymbols) {
+                    String symbol = enteredSymbol.trim().toUpperCase();
+                    if (!eligibleSymbols.contains(symbol)) {
+                        System.out.println("Unavailable stock: " + symbol);
+                        validSelection = false;
+                        break;
+                    }
+                    if (selectedSymbols.contains(symbol)) {
+                        System.out.println("Duplicate stock: " + symbol);
+                        validSelection = false;
+                        break;
+                    }
+                    selectedSymbols.add(symbol);
+                }
+                if (!validSelection) {
+                    continue;
+                }
+                if (selectedSymbols.size() < 2) {
+                    System.out.println("Please choose at least two different stocks.");
+                    continue;
+                }
+                break;
+            }
+            ArrayList<String> rankedSymbols;
+            if (goal.equals("1")) {
+                rankedSymbols = StockRanker.rankShortTerm(priceRecords, selectedSymbols);
+            } else {
+                rankedSymbols = StockRanker.rankLongTerm(priceRecords, selectedSymbols);
+            }
+            StockComparison.displayComparison(priceRecords, rankedSymbols);
+        }
+    }
+
+    public static double readDouble(Scanner input, String prompt) {
+        while(true) {
+            System.out.println(prompt);
+            try {
+                double value = Double.parseDouble(input.nextLine().trim());
+                if (!Double.isFinite(value)) {
+                    System.out.println("Please enter a finite number.");
+                    continue;
+                }
+                return value;
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a real number.");
+            }
+        }
+    }
+    public static int readPositiveInt(Scanner input, String prompt) {
+        while (true) {
+            System.out.println(prompt);
+            try {
+                int value = Integer.parseInt(input.nextLine().trim());
+                if (value <= 0) {
+                    System.out.println("Please enter a whole number greater than 0.");
+                    continue;
+                }
+                return value;
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number.");
+            }
+        }
     }
 }
