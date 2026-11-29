@@ -6,11 +6,10 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
-import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) {
-        String filePath = "data/real_stocks - Monthly.csv";
+        String filePath = "data/real_stocks.csv";
 
         Map<String, ArrayList<StockPrice>> priceRecords = new HashMap<>();
 
