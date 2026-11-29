@@ -43,7 +43,7 @@ public class StockFilter {
             }
             LocalDate firstDate = records.get(0).getDate();
             LocalDate lastDate = records.get(records.size() - 1).getDate();
-            if(!firstDate.isAfter(lastDate.minusMonths(minimumYears))) {
+            if(!firstDate.isAfter(lastDate.minusYears(minimumYears))) {
                 double annualizedReturn = StockStats.calculateAnnualizedReturn(records);
                 double volatility = StockStats.calculateVolatility(records);
                 if(annualizedReturn >= minimumAnnualizedReturn && volatility < maximumVolatility) {

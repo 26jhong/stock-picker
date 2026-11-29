@@ -23,7 +23,7 @@ public class StockStatsTest {
 
         double actual = StockStats.calculateTotalReturn(createPrices(prices));
 
-        assertEquals(21.0, actual, 0.000001);
+        assertEquals(21.0, actual, TOLERANCE);
     }
 
     @Test
@@ -33,7 +33,7 @@ public class StockStatsTest {
 
         double actual = StockStats.calculateAnnualizedReturn(createPrices(prices));
 
-        assertEquals(10.0, actual, 0.000001);
+        assertEquals(10.0, actual, TOLERANCE);
     }
 
     @Test
@@ -43,7 +43,7 @@ public class StockStatsTest {
 
         double actual = StockStats.calculateVolatility(createPrices(prices));
 
-        assertEquals(10.0, actual, 0.000001);
+        assertEquals(10.0, actual, TOLERANCE);
     }
 
     @Test
