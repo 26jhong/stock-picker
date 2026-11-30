@@ -16,7 +16,7 @@ People want to get into investing to make some passive income, however they don'
 5. Rank the selections and display their statistics side by side.
 6. Return to the goal menu for another comparison or exit.
 
-![System diagram](docs/diagram.png)
+![System diagram](docs/FlowChart.png)
 
 ### Calculations and ranking
 
@@ -36,8 +36,6 @@ People want to get into investing to make some passive income, however they don'
 - **External tools:** Historical stock prices in CSV format(Kaggle/Yahoo)
 - **Data preparation:** Google Sheets.
 - **Storage:** local CSV files; no database or live market API
-
-## Setup
 
 ## Setup and Run
 
@@ -89,6 +87,32 @@ Symbol,Date,Close
 ```
 
 Dates use `yyyy-MM-dd`. The current scanner expects three simple comma-separated fields.
+
+### Example session
+
+Enter these answers in order:
+
+```text
+1
+5
+3
+MSFT,AMZN
+0
+```
+
+These choose short term, a minimum recent return of 5%, the high volatility preset (below 12%), the two symbols to compare, and finally exit after the goal menu returns.
+
+The comparison portion of the output is:
+
+```text
+Metric                              AMZN          MSFT
+Total return (%)                  449.02        241.76
+Annualized return (%)              41.33         28.36
+Monthly volatility (%)              8.12          6.16
+Three-month return (%)             31.27         14.22
+```
+
+The complete output also lists qualifying stocks and messages for stocks with insufficient history. AMZN appears first because its recent return is higher.
 
 ## Roadmap
 
