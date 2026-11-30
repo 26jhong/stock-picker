@@ -123,13 +123,12 @@ Dates use `yyyy-MM-dd`. The current scanner expects three simple comma-separated
 - [x] Add an interactive menu and numeric/symbol input validation.
 - [x] Prepare the expanded monthly historical dataset.
 - [x] Add volatility preference presets.
-- [ ] Fix the long-term history check to use years instead of months.
-- [ ] Print plain-language ranking explanations in the application.
-- [ ] Handle malformed CSV rows and validate prices and duplicate dates.
-- [ ] Add tests for recent-return cutoffs, filters, and ranking tie-breakers.
-- [ ] Update the system diagram to match the final program.
-- [ ] Verify setup and tests from a fresh GitHub clone.
-- [ ] Record and link the video walkthrough.
+- [x] Print plain-language ranking explanations in the application.
+- [x] Handle malformed CSV rows and validate prices and duplicate dates.
+- [x] Add tests for recent-return cutoffs, filters, and ranking tie-breakers.
+- [x] Update the system diagram to match the final program.
+- [x] Verify setup and tests from a fresh GitHub clone.
+- [x] Record and link the video walkthrough.
 - [ ] Add price-history charts in a future version.
 - [ ] Add a graphical interface in a future version.
 
