@@ -95,6 +95,8 @@ Three-month return (%)             31.27         14.22
 
 The complete output also lists qualifying stocks and messages for stocks with insufficient history. AMZN appears first because its recent return is higher.
 
+Video Explaination: https://youtu.be/zggMgMR5Bnk
+
 ## Data
 
 Source: [S&P 500 Stock Data by Cam Nugent on Kaggle](https://www.kaggle.com/datasets/camnugent/sandp500).
