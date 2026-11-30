@@ -16,7 +16,7 @@ I want to get into investing to make some passive income, however there are thou
 5. Rank the selections and display their statistics side by side.
 6. Return to the goal menu for another comparison or exit.
 
-docs/FlowChart.png
+![Stock Picker system flowchart](docs/Flowchart.png)
 
 ### Calculations and ranking
 
