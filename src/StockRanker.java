@@ -81,5 +81,75 @@ public class StockRanker {
         }
         return rankedSymbols;
     }
+    public static void displayExplanations(
+        Map<String, ArrayList<StockPrice>> priceRecords,
+        ArrayList<String> rankedSymbols,
+        String goal) {
+        if(goal.equals("1")) {
+            System.out.println("Ranked first using return, then lower volatility, then alphabetical order.");
+            for(int i = 0; i < rankedSymbols.size(); i++) {
+                String symbol = rankedSymbols.get(i);
+                ArrayList<StockPrice> records = priceRecords.get(symbol);
+                double recentReturn = StockStats.calculateRecentReturn(records);
 
+                System.out.printf("%d. %s — three-month return: %.2f%%%n", i + 1, symbol, recentReturn);
+
+                if (i == 0) {
+                    System.out.println("   Ranked first using the rules above.");
+                } else {
+                    String previousSymbol = rankedSymbols.get(i - 1);
+                    ArrayList<StockPrice> previousRecords = priceRecords.get(previousSymbol);
+
+                    double previousReturn = StockStats.calculateRecentReturn(previousRecords);
+
+                    if (recentReturn < previousReturn) {
+                        System.out.println("   Lower recent return than " + previousSymbol + ".");
+                    } else {
+                        double volatility = StockStats.calculateVolatility(records);
+                        double previousVolatility = StockStats.calculateVolatility(previousRecords);
+
+                        if (volatility > previousVolatility) {
+                            System.out.println("   Returns tied; " + previousSymbol + " ranked higher because of lower volatility.");
+                        } else {
+                            System.out.println("   Return and volatility tied; " + "alphabetical order determined placement.");
+                        }
+                    }
+                }
+            }
+        }
+        if(goal.equals("2")) {
+            System.out.println("Ranking by annualized return, highest first:");
+            for(int i = 0; i < rankedSymbols.size(); i++) {
+                String symbol = rankedSymbols.get(i);
+                ArrayList<StockPrice> records = priceRecords.get(symbol);
+                double annualizedReturn =
+                        StockStats.calculateAnnualizedReturn(records);
+
+                System.out.printf("%d. %s — annualized return: %.2f%%%n",
+                        i + 1, symbol, annualizedReturn);
+
+                if (i == 0) {
+                    System.out.println("   Ranked first using the rules above.");
+                } else {
+                    String previousSymbol = rankedSymbols.get(i - 1);
+                    ArrayList<StockPrice> previousRecords = priceRecords.get(previousSymbol);
+
+                    double previousReturn = StockStats.calculateAnnualizedReturn(previousRecords);
+
+                    if (annualizedReturn < previousReturn) {
+                        System.out.println("   Lower annualized return than " + previousSymbol + ".");
+                    } else {
+                        double volatility = StockStats.calculateVolatility(records);
+                        double previousVolatility = StockStats.calculateVolatility(previousRecords);
+
+                        if (volatility > previousVolatility) {
+                            System.out.println("   Returns tied; " + previousSymbol + " ranked higher because of lower volatility.");
+                        } else {
+                            System.out.println("   Return and volatility tied; " + "alphabetical order determined placement.");
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

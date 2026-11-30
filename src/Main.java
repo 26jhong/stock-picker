@@ -130,6 +130,8 @@ public class Main {
                 rankedSymbols = StockRanker.rankLongTerm(priceRecords, selectedSymbols);
             }
             StockComparison.displayComparison(priceRecords, rankedSymbols);
+            StockRanker.displayExplanations(priceRecords, rankedSymbols, goal);
+            
         }
     }
 
