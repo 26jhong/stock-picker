@@ -5,7 +5,7 @@ filter and compare stocks based on their goal: short term or long term.
 
 ## The Problem
 
-People want to get into investing to make some passive income, however they don't know the first thing how to correctly invest to maximize their profit
+I want to get into investing to make some passive income, however there are thousands of options/stocks to invest in and I don't know how to choose the stocks that would benefit my goals the most. 
 
 ## How It Works
 
@@ -16,7 +16,7 @@ People want to get into investing to make some passive income, however they don'
 5. Rank the selections and display their statistics side by side.
 6. Return to the goal menu for another comparison or exit.
 
-![System diagram](docs/FlowChart.png)
+docs/FlowChart.png
 
 ### Calculations and ranking
 
@@ -69,25 +69,6 @@ People want to get into investing to make some passive income, however they don'
 
    Enter `0` at the goal menu to exit. If the CSV cannot be found, confirm that your current directory contains both `src` and `data`, and that `data/real_stocks.csv` exists.
 
-## Usage
-
-```bash
-TBD
-```
-## Data
-
-Source: [S&P 500 Stock Data by Cam Nugent on Kaggle](https://www.kaggle.com/datasets/camnugent/sandp500).
-
-The source is historical daily data. The application uses monthly observations, retaining each stock's last available closing price per month. History extends from February 2013 through January 2018. Some individual stocks can have shorter histories.
-
-The input format is:
-
-```text
-Symbol,Date,Close
-```
-
-Dates use `yyyy-MM-dd`. The current scanner expects three simple comma-separated fields.
-
 ### Example session
 
 Enter these answers in order:
@@ -113,6 +94,22 @@ Three-month return (%)             31.27         14.22
 ```
 
 The complete output also lists qualifying stocks and messages for stocks with insufficient history. AMZN appears first because its recent return is higher.
+
+## Data
+
+Source: [S&P 500 Stock Data by Cam Nugent on Kaggle](https://www.kaggle.com/datasets/camnugent/sandp500).
+
+The source is historical daily data. The application uses monthly observations, retaining each stock's last available closing price per month. History extends from February 2013 through January 2018. Some individual stocks can have shorter histories.
+
+The input format is:
+
+```text
+Symbol,Date,Close
+```
+
+Dates use `yyyy-MM-dd`. The current scanner expects three simple comma-separated fields.
+
+
 
 ## Roadmap
 
